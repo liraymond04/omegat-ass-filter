@@ -1,73 +1,53 @@
-# OmegaT plugin development skeleton
+# OmegaT ASS Filter Plugin
 
-## How to get skeleton into your project
-
-It is recommend to use `Use this template` button on upper-right side of github project page,
-to create your project repository.
-
-![](https://docs.github.com/assets/images/help/repository/use-this-template-button.png)
-
-## Gradle DSL
-
-There are two examples in skeleton; Groovy DSL(`build.gradle`) and Kotlin DSL(`build.gradle.kts`)
-When you prefer Groovy DSL, please rename `build.gradle.disabled` to `build.gradle` and remove `build.gradle.kts`.
-
-## Where you should change?
-
-Here is a hint for modifications.
-
-- Source code: `src/main/<lang>/*`
-- Test code: `src/test/<lang>/*` and `src/test/resources/*`
-- Project.name in `settings.gradle`
-- Properties: description, title, website and category
-- Plugin Main class name in `build.gradle.kts`.
-- Coding rules: `config/checkstyle/checkstyle.xml`
-
-## Build system
-
-This skeleton use a Gradle build system as same as OmegaT version 4.3.0 and later.
-
-## Dependency
-
-OmegaT and dependencies are located on remote maven repositories.
-It is necessary to connect the internet to compile your project.
-
-Current skeleton example refers OmegaT 5.2.0.
-
-All complex configurations to refer OmegaT core are handled by
-`gradle-omegat-plugin`.
-
-## FatJar(ShadowJar)
-
-OmegaT considered a plugin is a single jar file. If it is depend on some libraries, 
-you should ship your plugin with these libraries.
-It is why generating a FatJar, a single jar file with all runtime dependencies
-which is not provided with OmegaT.
-
-`gradle-omegat-plugin` offers special gradle configuration `ParckIntoJar`.
-When specified it, gradle will generate a proper FatJar for you.
-
-
-## Where is a built artifact?
-
-You can find distribution files in `build/distributions/*.zip`.
-Also you can find jar files at `build/libs/`
-
-## Test report
-
-You will find a test results report at `build/reports/` and can show it with your favorite web browser.
-
-## Github actions
-
-There is an example script to use Github Actions for CI/CD.
-
+This is an OmegaT filter plugin for Advanced Substation Alpha (.ass) subtitle files. The filter extracts text content from `Dialogue:` lines for translation while preserving the subtitle formatting and timing information.
 
 ## Installation
 
-You can get a plugin jar file from zip distribution file.
-OmegaT plugin should be placed in `$HOME/.omegat/plugin` or `C:\Program Files\OmegaT\plugin`
-depending on your operating system.
+Build the plugin by running `./gradlew jar`
 
-## License
+Copy the generated `omegat-ass-filter-0.0.1.jar` from `build/libs/` to your OmegaT plugins directory
 
-This project is distributed under the GNU general public license version 3 or later.
+Restart OmegaT
+
+## Features
+
+- Supports `.ass` and `.ssa` file formats
+- Extracts translatable text from `Dialogue:` lines
+- Preserves ASS formatting tags (like `{\i1}`, `{\b1}`, etc.)
+- Maintains subtitle timing and metadata
+- Follows OmegaT filter plugin architecture
+
+## Example
+
+**Input ASS file:**
+```
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:43.16,0:00:44.75,Default,,0,0,0,,{\i1}非凡世界{\i0}
+Dialogue: 0,0:00:45.19,0:00:47.23,Default,,0,0,0,,人类通过服食魔药
+```
+
+**Text extracted for translation:**
+- 非凡世界
+- 人类通过服食魔药
+
+**Output ASS file after translation:**
+```
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:43.16,0:00:44.75,Default,,0,0,0,,{\i1}Extraordinary World{\i0}
+Dialogue: 0,0:00:45.19,0:00:47.23,Default,,0,0,0,,Humans gain different extraordinary abilities
+```
+
+## Building
+
+Requirements:
+- Java 11+
+- Gradle
+
+```bash
+./gradlew jar
+```
+
+The plugin JAR will be created in `build/libs/`

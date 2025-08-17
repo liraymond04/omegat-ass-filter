@@ -52,6 +52,7 @@ import org.omegat.gui.main.IMainWindow;
 import org.omegat.utils.TestPreferencesInitializer;
 
 import com.vlsolutions.swing.docking.Dockable;
+import com.vlsolutions.swing.docking.DockingDesktop;
 
 /**
  * Core setup for unit tests.
@@ -108,6 +109,10 @@ public abstract class TestCore {
 
             public JFrame getApplicationFrame() {
                 return new JFrame();
+            }
+
+            public DockingDesktop getDesktop() {
+                return null;
             }
 
             public void lockUI() {
@@ -330,6 +335,10 @@ public abstract class TestCore {
             }
 
             @Override
+            public void selectSourceText() {
+            }
+
+            @Override
             public void setAlternateTranslationForCurrentEntry(boolean alternate) {
             }
 
@@ -342,7 +351,15 @@ public abstract class TestCore {
             }
 
             @Override
+            public void replaceEditTextAndMark(String text, String origin) {
+            }
+
+            @Override
             public void replaceEditText(String text) {
+            }
+
+            @Override
+            public void replaceEditText(String text, String origin) {
             }
 
             @Override
@@ -390,6 +407,18 @@ public abstract class TestCore {
             }
 
             @Override
+            public void prevXEnforcedEntry() {
+            }
+
+            @Override
+            public void prevXAutoEntry() {
+            }
+
+            @Override
+            public void nextXAutoEntry() {
+            }
+
+            @Override
             public void nextUntranslatedEntry() {
             }
 
@@ -407,6 +436,10 @@ public abstract class TestCore {
 
             @Override
             public void nextEntry() {
+            }
+
+            @Override
+            public void nextXEnforcedEntry() {
             }
 
             @Override

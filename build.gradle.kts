@@ -2,7 +2,7 @@ plugins {
     java
     signing
     distribution
-    maven
+    `maven-publish`
     id("com.diffplug.spotless") version "6.12.0"
     id("org.omegat.gradle") version "1.5.11"
 }
@@ -11,13 +11,12 @@ version = "0.0.1"
 
 omegat {
     version = "6.0.0"
-    pluginClass = "org.omegat.filters2.text.dokuwiki.DokuWikiFilter"
+    pluginClass = "com.liraymond04.ass.AssFilter"
 }
 
 java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(11))
-    }
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
 }
 
 dependencies {
